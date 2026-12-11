@@ -1,0 +1,45 @@
+\doxysection{lib\+Image.\+h File Reference}
+\hypertarget{lib_image_8h}{}\label{lib_image_8h}\index{libImage.h@{libImage.h}}
+
+
+Fichier d\textquotesingle{}entete TP10 -\/ traitement images.  
+
+
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdio.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdlib.\+h$>$}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{structpixel__t}{pixel\+\_\+t}}
+\begin{DoxyCompactList}\small\item\em Cette structure represente un pixel. \end{DoxyCompactList}\item 
+struct \doxymbox{\hyperlink{structbmp_info__t}{bmp\+Info\+\_\+t}}
+\begin{DoxyCompactList}\small\item\em Cette structure contient des information sur un fichier .bmp. \end{DoxyCompactList}\item 
+struct \doxymbox{\hyperlink{structbmp_header__t}{bmp\+Header\+\_\+t}}
+\begin{DoxyCompactList}\small\item\em Cette structure contient l\textquotesingle{}header d\textquotesingle{}un fichier .bmp. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{lib_image_8h_a7f1b11fd206ca6cd57aa469205aeae0c}\label{lib_image_8h_a7f1b11fd206ca6cd57aa469205aeae0c} 
+\doxymbox{\hyperlink{structpixel__t}{pixel\+\_\+t}} \texorpdfstring{$\ast$}{*} {\bfseries Lire\+Image} (char \texorpdfstring{$\ast$}{*}filename, \doxymbox{\hyperlink{structbmp_info__t}{bmp\+Info\+\_\+t}} \texorpdfstring{$\ast$}{*}p\+\_\+bin, \doxymbox{\hyperlink{structbmp_header__t}{bmp\+Header\+\_\+t}} \texorpdfstring{$\ast$}{*}p\+\_\+bh)
+\item 
+\Hypertarget{lib_image_8h_af0dccc71389ca3ce84d67eb90cdf6612}\label{lib_image_8h_af0dccc71389ca3ce84d67eb90cdf6612} 
+int {\bfseries Ecrire\+Image} (char \texorpdfstring{$\ast$}{*}filename, \doxymbox{\hyperlink{structbmp_info__t}{bmp\+Info\+\_\+t}} \texorpdfstring{$\ast$}{*}p\+\_\+bin, \doxymbox{\hyperlink{structbmp_header__t}{bmp\+Header\+\_\+t}} \texorpdfstring{$\ast$}{*}p\+\_\+bh, \doxymbox{\hyperlink{structpixel__t}{pixel\+\_\+t}} \texorpdfstring{$\ast$}{*}table)
+\item 
+\Hypertarget{lib_image_8h_af597c1d91df9686d0acb498960468864}\label{lib_image_8h_af597c1d91df9686d0acb498960468864} 
+void {\bfseries Nuances\+Gris} (\doxymbox{\hyperlink{structpixel__t}{pixel\+\_\+t}} \texorpdfstring{$\ast$}{*}tab\+Pixel, size\+\_\+t nb)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Fichier d\textquotesingle{}entete TP10 -\/ traitement images. 
+
+\begin{DoxyAuthor}{Author}
+B. Hamroun, U. Serres, F. Varray, R. Scorretti 
+\end{DoxyAuthor}
+\begin{DoxyVersion}{Version}
+2019 
+\end{DoxyVersion}
+\begin{DoxyDate}{Date}
+21/\+11/\+2019 
+\end{DoxyDate}

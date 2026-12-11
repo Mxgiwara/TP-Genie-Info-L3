@@ -1,0 +1,54 @@
+\doxysection{lib\+Image.\+h}
+\hypertarget{lib_image_8h_source}{}\label{lib_image_8h_source}\doxymbox{\hyperlink{lib_image_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ libImage.h\ \ -\/-\/\ \ version\ 2019\ */}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#pragma\ pack(1)}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#ifndef\ \_\_LIBIMAGE\_H\_\_}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#define\ \_\_LIBIMAGE\_H\_\_}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <stdlib.h>}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00027\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00028\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structpixel__t_aa0d6b899238f73879c3d3d1746feb471}{Bleu}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00029\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structpixel__t_ac28534c290b9bcc2be0901cdf479a94f}{Vert}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00030\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structpixel__t_a4bdb3544f357ae26c67cefccce765d02}{Rouge}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00031\ \}\ \doxymbox{\hyperlink{structpixel__t}{pixel\_t}};}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00040\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00041\ \ \ \ \ uint32\_t\ \ \ \ \doxymbox{\hyperlink{structbmp_info__t_a2e0cabcaed0f6924cfd5a6296c9f6c01}{Taille\_BMPINFO}};\ \ \ \ \ }
+\DoxyCodeLine{00042\ \ \ \ \ int32\_t\ \ \ \ \ \doxymbox{\hyperlink{structbmp_info__t_a62f52d263a9688e2db4b6126cdac46cc}{Largeur}};\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00043\ \ \ \ \ int32\_t\ \ \ \ \ \doxymbox{\hyperlink{structbmp_info__t_adcaad6c569ed86ebcbba8c76e2123cbc}{Hauteur}};\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00044\ \ \ \ \ uint16\_t\ \ \ \ \doxymbox{\hyperlink{structbmp_info__t_aa3f7364ecfe962ae73bd5c2849aafb45}{Nbr\_Plans}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00045\ \ \ \ \ uint16\_t\ \ \ \ \doxymbox{\hyperlink{structbmp_info__t_a3eeccd4dd6bbee3619596bcaa9654fa4}{Nbr\_pixelBits}};\ \ \ \ \ \ }
+\DoxyCodeLine{00046\ \ \ \ \ uint32\_t\ \ \ \ \doxymbox{\hyperlink{structbmp_info__t_a0acd98405d5a63247a25a4e8f2f90616}{Compression}};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00047\ \ \ \ \ uint32\_t\ \ \ \ \doxymbox{\hyperlink{structbmp_info__t_a86fe084eae3cac0db7305c95c35533d5}{SizeImage}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00048\ \ \ \ \ int32\_t\ \ \ \ \ \doxymbox{\hyperlink{structbmp_info__t_aed2d2284da5745a39b7cd79d8774e110}{X\_Resolution}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00049\ \ \ \ \ int32\_t\ \ \ \ \ \doxymbox{\hyperlink{structbmp_info__t_a9560f5e5c0c44ffd04ec7c1610f6ffe5}{Y\_Resolution}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00050\ \ \ \ \ uint32\_t\ \ \ \ \doxymbox{\hyperlink{structbmp_info__t_accbf1dab7c58e342107d0c5f3115b738}{Palette\_Couleur}};\ \ \ \ }
+\DoxyCodeLine{00051\ \ \ \ \ uint32\_t\ \ \ \ \doxymbox{\hyperlink{structbmp_info__t_a8d49de8eaed7423f0c05927e65ae2cd9}{ClrImportant}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00052\ \}\ \doxymbox{\hyperlink{structbmp_info__t}{bmpInfo\_t}};}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00061\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00062\ \ \ \ \ uint16\_t\ \ \ \ \doxymbox{\hyperlink{structbmp_header__t_aa9735ef7a7328b4cd8147f454f4bbdab}{Signature}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00063\ \ \ \ \ uint32\_t\ \ \ \ \doxymbox{\hyperlink{structbmp_header__t_a8a1ec21195a079d9ee577097a42d3a2f}{SizeFile}};\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00064\ \ \ \ \ uint16\_t\ \ \ \ \doxymbox{\hyperlink{structbmp_header__t_a3025f159b38f49ae393df74b82372dd4}{Reserve1}};\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00065\ \ \ \ \ uint16\_t\ \ \ \ \doxymbox{\hyperlink{structbmp_header__t_ab002ed7f5f4ed0bf0c5f0ceaa91823f4}{Reserve2}};\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00066\ \ \ \ \ uint32\_t\ \ \ \ \doxymbox{\hyperlink{structbmp_header__t_a37671abe6ba41386eb21c205a1749575}{Position\_Data}};\ \ \ \ \ \ }
+\DoxyCodeLine{00067\ \}\ \doxymbox{\hyperlink{structbmp_header__t}{bmpHeader\_t}};}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \textcolor{comment}{/*\ Prototypes\ des\ fonction\ du\ TP\ \ (rajouter\ ci-\/dessous)\ */}}
+\DoxyCodeLine{00071\ \doxymbox{\hyperlink{structpixel__t}{pixel\_t}}\ *\ LireImage(\textcolor{keywordtype}{char}\ *filename,\ \doxymbox{\hyperlink{structbmp_info__t}{bmpInfo\_t}}\ *p\_bin,\ \doxymbox{\hyperlink{structbmp_header__t}{bmpHeader\_t}}\ *p\_bh);}
+\DoxyCodeLine{00072\ \textcolor{keywordtype}{int}\ EcrireImage(\textcolor{keywordtype}{char}\ *filename,\ \doxymbox{\hyperlink{structbmp_info__t}{bmpInfo\_t}}\ *p\_bin,\ \doxymbox{\hyperlink{structbmp_header__t}{bmpHeader\_t}}\ *p\_bh,\ \doxymbox{\hyperlink{structpixel__t}{pixel\_t}}\ *table);}
+\DoxyCodeLine{00073\ \textcolor{keywordtype}{void}\ NuancesGris(\doxymbox{\hyperlink{structpixel__t}{pixel\_t}}\ *tabPixel,\ \textcolor{keywordtype}{size\_t}\ nb);}
+\DoxyCodeLine{00074\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_\_LIBIMAGE\_H\_\_}}
+
+\end{DoxyCode}
