@@ -1,13 +1,20 @@
-#include "libImage.h"
+#include "../headers/libImage.h"
+#include "../headers/lib.h"
 #include <stdio.h>
+#include <string.h>
 
 pixel_t * LireImage(char *filename, bmpInfo_t *p_bin, bmpHeader_t *p_bh){
     
     size_t imageSize;
+    
+    char imageFolderPath[50];
+
     FILE *Image = NULL;
     pixel_t *tab = NULL;
 
-    Image = fopen(filename, "rb");
+    filePathCreate(imageFolderPath, filename, IMAGES_PATH);
+    
+    Image = fopen(imageFolderPath, "rb");
 
     if(Image == NULL){
         printf("L'image n'existe pas");

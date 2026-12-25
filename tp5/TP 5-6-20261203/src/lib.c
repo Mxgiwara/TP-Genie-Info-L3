@@ -15,5 +15,5 @@ void lireTab(char *tab, size_t taille){
 void viderBuffer(void){
     int ch;
     ch = getchar();
-    while(ch != '\n' && ch != EOF);
+    while(ch != '\n' && ch != EOF);  
 }

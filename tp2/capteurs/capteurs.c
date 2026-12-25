@@ -6,6 +6,7 @@
 #define BIT_ARRET_URGENCE (1<<15)
 
 
+
 void convertirAfficherHeure(long temp_min);
 long daterAlarme(size_t n, uint32_t Tab[]);
 long daterIntervention(size_t n, uint32_t Tab[], long t_alarme);

@@ -12,19 +12,6 @@
 #define SIZE_MORSE_MAX 5
 #define TAILLE 100
 
-#define FILE_INIT_ERROR 1
-#define FILE_DISPLAY_ERROR 1
-#define FILE_WRITING_ERROR 1
-#define FILE_ALREADY_CREATED 2
-#define FILE_DOES_NOT_EXIST 3
-
-#define FILE_SUCCESSFULLY_DISPLAYED 0
-#define FILE_INIT_SUCCESS 0
-#define FILE_WRITING_SUCCESS 0
-#define FILE_SUCCESSFULLY_CREATED 1
-
-
-
 // A COMPLETER ...
 // FIN : constantes
 
@@ -36,8 +23,24 @@ typedef struct {
 } type_morse;
 // FIN : structures
 
+typedef enum {
+	
+	FILE_INIT_ERROR,
+	FILE_DISPLAY_ERROR,
+	FILE_WRITING_ERROR,
+	FILE_ALREADY_CREATED,
+	FILE_DOES_NOT_EXIST,
+
+	FILE_SUCCESSFULLY_DISPLAYED,
+	FILE_INIT_SUCCESS,
+	FILE_WRITING_SUCCESS,
+	FILE_SUCCESSFULLY_CREATED
+
+} state_t;
+
 extern type_morse morse_letters[26];
 extern type_morse morse_numbers[10];
+extern type_morse morse_special[18];
 extern type_morse morse_null;
 
 // DEBUT : prototypes --------------------------------------------------

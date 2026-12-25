@@ -19,6 +19,16 @@ type_morse morse_numbers[10] = /* meme remarque que pour morse_letters */
 	{'5',"..... ",6}, {'6',"-.... ",6}, {'7',"--... ",6}, {'8',"---.. ",6}, {'9',"----. ",6}\
 };
 
+type_morse morse_special[18] =
+{
+	{'.', ".-.-.-", 6}, {',', "--..--", 6}, {'?', "..--..", 6}, {'\'', ".----.", 6},
+    {'!', "-.-.--", 6}, {'/', "-..-.", 5}, {'(', "-.--.", 5}, {')', "-.--.-", 6},
+    {'&', ".-...", 5}, {':', "---...", 6}, {';', "-.-.-.", 6}, {'=', "-...-", 5},
+    {'+', ".-.-.", 5}, {'-', "-....-", 6}, {'_', "..--.-", 6}, {'"', ".-..-.", 6},
+    {'$', "...-..-", 7}, {'@', ".--.-.", 6}
+};
+
+
 // A COMPLETER ...
 type_morse morse_null = {'\0', "  ", 2};
 // FIN : variables globales
@@ -32,6 +42,10 @@ type_morse get_morse(char c){
 
 	for(int i = 0; i<10; i++){
 		if(morse_numbers[i].ascii == sensitivity) return morse_numbers[i];
+	}
+
+	for(int i = 0; i<18; i++){
+		if(morse_special[i].ascii == sensitivity) return morse_special[i];
 	}
 
 	return morse_null;
@@ -57,7 +71,7 @@ type_morse morse2char(char *ptr_txt_morse){
 		}
 	}
 
-
+	return morse_null;
 }
 
 void char2morse(char c, char *ptr_txt_morse){
@@ -98,6 +112,7 @@ char *string2morse_dynamic(char *ptr_txt){
 }
 
 int fprint_morse(char *fileName){
+
 	FILE *file_morse = NULL;
 	int saisie;
 	char path[256] = "../morse_txt/";
@@ -197,46 +212,48 @@ int completeFile(void){
 }
 
 int uncode_file(void){
+
 	type_morse rs;
+
+	char actual_morse_code;
 	char fileName_to_uncode[20];
 	char fileName_uncoded[40];
 	char str_uncoded[1000];
 	
-	size_t i = 0;
 	char path_uncoded[512] = "../morse_txt_uncoded/";
 	char path_to_uncode[256] = "../morse_txt/";
 	char uncoded[20] = "_uncoded";
 	
 	FILE *file_to_uncode = NULL;
 	FILE *file_uncoded = NULL;
-
+	
 	printf("Veuillez saisir le nom du fichier à décoder\n");
 	lireTab(fileName_to_uncode, 20);
 	strcat(path_to_uncode, fileName_to_uncode);
-
-
-	if(fopen(path_to_uncode, "r") == NULL) return FILE_DOES_NOT_EXIST;
-
-	file_to_uncode = fopen(path_to_uncode, "r");
-
-	do{
-		actual_char = fgetc(file_to_uncode);
-		rs = morse2char(actual_char);
-		str_uncoded[i] = rs.ascii;
-		i++;
-
-	}while(actual_char);
-
-	strcpy(fileName_uncoded, file_to_uncode);
+	
+	strcpy(fileName_uncoded, fileName_to_uncode);
 	strcat(fileName_uncoded, uncoded);
 	strcat(path_uncoded, fileName_uncoded);
-
+	
+	if(fopen(path_to_uncode, "r") == NULL) return FILE_DOES_NOT_EXIST;
+	
+	file_to_uncode = fopen(path_to_uncode, "r");
 	file_uncoded = fopen(path_uncoded, "a");
 	
+	
+	while(fscanf(file_to_uncode, "%s", &actual_morse_code) == 1){
+		rs = morse2char(&actual_morse_code);
+		fputc(rs.ascii, file_uncoded);
+		
+	}
+
+
+
 	fprintf(file_uncoded, "%s", str_uncoded);
 
 	fclose(file_uncoded);
 
+	return FILE_SUCCESSFULLY_CREATED;
 
 }
 

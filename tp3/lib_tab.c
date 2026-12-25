@@ -1,39 +1,4 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <inttypes.h>
-#include <time.h>
-
-void afficherTableau(size_t nb, int16_t *tab);
-size_t rechercherRangMinimum(size_t nb, int16_t *tab, size_t i_start);
-void permuter(size_t nb, int16_t *tab, size_t rg1, size_t rg2);
-void trierTableau(size_t nb, int16_t *tab);
-int16_t *initialiser(size_t *nb);
-void txt_writing(size_t nb, int16_t *tab, const char *path);
-
-int main(void)
-{
-
-    int16_t *tab;
-    const char *original_path;
-    const char *sorted_path;
-    size_t nb, start_time, end_time, duration;
-
-    original_path = "tabs/tab.txt";
-    sorted_path = "tabs/sorted_tab.txt";
-
-    tab = initialiser(&nb);
-    txt_writing(nb, tab, original_path);
-    start_time = clock();
-    trierTableau(nb, tab);
-    end_time = clock();
-    duration = (end_time - start_time) / CLOCKS_PER_SEC;
-    txt_writing(nb, tab, sorted_path);
-
-    printf("Temps mis pour trier le tableau : %d secondes", duration);
-    free(tab);
-
-    return 0;
-}
+#include "lib_tab.h"
 
 int16_t *initialiser(size_t *nb)
 {
@@ -45,7 +10,7 @@ int16_t *initialiser(size_t *nb)
     tab = NULL;
 
     printf("Saisir le nombre d'elements souhaite:");
-    scanf("%u", nb);
+    scanf("%llu", nb);
 
     tab = malloc(*nb * sizeof(int16_t));
     while (i < *nb)
@@ -57,7 +22,7 @@ int16_t *initialiser(size_t *nb)
     return tab;
 }
 
-void afficherTableau(size_t nb, int16_t *tab)
+void afficherTableau(size_t nb, int16_t *tab) 
 {
     size_t i;
     i = 0;
@@ -67,7 +32,7 @@ void afficherTableau(size_t nb, int16_t *tab)
 
     while (i < nb)
     {
-        printf("Tab[%u] = %d ", i, tab[i]);
+        printf("Tab[%llu] = %d ", i, tab[i]);
         i++;
     }
 
@@ -134,8 +99,9 @@ void txt_writing(size_t nb, int16_t *tab, const char *path)
 
     tabs_file = fopen(path, "w");
     i = 0;
-    
-    while(i<nb) {
+
+    while (i < nb)
+    {
         fprintf(tabs_file, "%d\n", tab[i]);
         i++;
     }
